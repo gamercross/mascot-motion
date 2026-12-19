@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>How one character became a 24-second film</title>
+<style>
+  @font-face { font-family: Jua; src: url(../mulgae/assets/fonts/Jua-Regular.ttf) }
+  html, body { margin: 0; height: 100%; background: #0B3A43; overflow: hidden }
+  svg { display: block; width: 100vw; height: 100vh }
+  #play { position: fixed; inset: 0; border: 0; background: #0B3A43aa; color: #FFF3DC; font: 48px Jua; cursor: pointer }
+  /* The seal film as bare lines: no fill, one colour, lines that draw themselves as --p goes from 0 to 1. */
+  .wire * { fill: none !important; stroke: #9CF0E4 !important; stroke-width: 3px !important; vector-effect: non-scaling-stroke; stroke-dasharray: calc(var(--p) * 2600px) 99999px !important }
+</style>
+<svg id="film" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><defs id="defs"></defs><g id="stage"></g></svg>
+<!-- The seal film first, mounted so this film can draw its frames, then this film's own beat map and scenes. -->
+<script src="../mulgae/beats.js"></script>
+<script src="../mulgae/character.js"></script>
+<script>window.MOUNT = true</script>
+<script src="../mulgae/scenes.js"></script>
+<script src="beats.js"></script>
+<script src="scenes.js"></script>
+<script>
+  // Preview only. The renderer sets window.__render and calls seek(t) itself.
+  if (!window.__render) {
+    const audio = new Audio('music.wav'), b = document.createElement('button');
+    let silent = false, start = 0; audio.onerror = () => { silent = true };
+    b.id = 'play'; b.textContent = '▶'; b.setAttribute('aria-label', 'Play'); document.body.append(b);
+    const tick = (now) => {
+      const t = silent ? (now - start) / 1000 : audio.currentTime;
+      seek(Math.min(t, BEATS.duration - 1 / 60));
+      if (t >= BEATS.duration - .02 || (!silent && audio.paused)) b.hidden = false; else requestAnimationFrame(tick);
+    };
+    const toggle = async () => {
+      if (!silent && !audio.paused) return audio.pause();
+      if (audio.ended) audio.currentTime = 0;
+      if (!silent) await audio.play().catch(() => { silent = true });
+      b.hidden = true; requestAnimationFrame((now) => { start = now; tick(now) });
+    };
+    b.onclick = toggle; addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); toggle() } });
+    ready.then(() => seek(20));
+  }
+</script>
+</html>

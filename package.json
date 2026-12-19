@@ -1,0 +1,16 @@
+{
+  "name": "mascot-motion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One character in, one 24-second motion graphic out. Plain Node, Chrome and ffmpeg.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "render": "node engine/render.mjs example/mulgae/film.html --out out/mulgae.mp4",
+    "check": "node engine/check.mjs example/mulgae",
+    "test": "node --test test/*.test.mjs",
+    "render:shorts": "node engine/render.mjs example/mulgae-shorts/film.html --out out/mulgae-shorts.mp4",
+    "render:journey": "node engine/render.mjs example/journey/film.html --out out/journey.mp4"
+  }
+}

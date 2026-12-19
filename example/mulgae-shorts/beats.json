@@ -1,0 +1,6 @@
+{
+  "extends": "../mulgae/beats.json",
+  "title": "Mulgae, upright",
+  "size": [1080, 1920],
+  "covered": { "top": 0.15, "right": 0.12, "bottom": 0.2, "left": 0.05 }
+}

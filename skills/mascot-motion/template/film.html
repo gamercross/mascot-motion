@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Starter film</title>
+<style>html, body { margin: 0; height: 100%; background: #0B3A43; overflow: hidden } svg { display: block; width: 100vw; height: 100vh }</style>
+<svg id="film" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"><g id="stage"></g></svg>
+<script src="beats.js"></script>
+<script src="character.js"></script>
+<script src="scenes.js"></script>
+<script>
+  // Preview: open this file in a browser after one render (render writes beats.js and music.wav).
+  if (!window.__render) { const a = new Audio('music.wav'), t0 = performance.now(); const tick = () => { seek(((performance.now() - t0) / 1000) % BEATS.duration); requestAnimationFrame(tick) }; addEventListener('click', () => { a.play(); }, { once: true }); tick() }
+</script>
+</html>

@@ -1,0 +1,18 @@
+{
+  "title": "Mulgae",
+  "bpm": 128,
+  "fps": 60,
+  "duration": 24,
+  "size": [1920, 1080],
+  "scenes": [
+    { "id": "bounce", "from": 0, "to": 4, "steps": 1, "cause": "opening: a ball, and every touch paints the world a new colour" },
+    { "id": "catch", "from": 4, "to": 8, "steps": 1, "cause": "the ball comes down on a head that popped up under it; each bonk knocks a new mood loose" },
+    { "id": "dive", "from": 8, "to": 14, "cause": "the ball slips off and falls into the sea, the camera and the seal go after it" },
+    { "id": "deep", "from": 14, "to": 18, "cause": "the ball settles on the sea bed and glows; the seal swims to the light" },
+    { "id": "dark", "from": 18, "to": 20, "cause": "the flipper reaches the ball and the light goes out" },
+    { "id": "juggle", "from": 20, "to": 28, "steps": 1, "cause": "the ball lights up again in its arms, and the game is on" },
+    { "id": "many", "from": 28, "to": 34, "steps": 1, "cause": "every bonk splits each seal in two" },
+    { "id": "gather", "from": 34, "to": 36, "cause": "the ball stops and pulls them all in" },
+    { "id": "name", "from": 36, "to": 51.2, "cause": "the ball has grown into the coral disc of the title card" }
+  ]
+}

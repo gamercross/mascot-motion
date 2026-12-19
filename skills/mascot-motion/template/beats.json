@@ -1,0 +1,12 @@
+{
+  "title": "Starter: one character, ten seconds",
+  "bpm": 128,
+  "fps": 60,
+  "duration": 10,
+  "size": [1920, 1080],
+  "scenes": [
+    { "id": "drop", "from": 0, "to": 4, "cause": "the character falls in and lands" },
+    { "id": "hop", "from": 4, "to": 12, "steps": 2, "cause": "every landing paints the floor a new colour" },
+    { "id": "wave", "from": 12, "to": 21.3333, "cause": "it stops, waves and blinks" }
+  ]
+}

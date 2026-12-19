@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<title>Mulgae, upright for phones</title>
+<style>
+  @font-face { font-family: Jua; src: url(../mulgae/assets/fonts/Jua-Regular.ttf) }
+  html, body { margin: 0; height: 100%; background: #062229; overflow: hidden }
+  svg { display: block; width: 100vw; height: 100vh }
+  #play { position: fixed; inset: 0; border: 0; background: #062229aa; color: #FFF3DC; font: 48px Jua; cursor: pointer }
+</style>
+<svg id="film" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"><defs id="defs"></defs><g id="stage"></g></svg>
+<script src="beats.js"></script>
+<script src="../mulgae/character.js"></script>
+<script src="../mulgae/scenes.js"></script>
+<script>
+  // The same film and music as ../mulgae, laid out for a phone held upright.
+  // Preview only. The renderer sets window.__render and calls seek(t) itself.
+  if (!window.__render) {
+    const audio = new Audio('../mulgae/music.wav'), b = document.createElement('button');
+    let silent = false, start = 0; audio.onerror = () => { silent = true };
+    b.id = 'play'; b.textContent = '▶'; b.setAttribute('aria-label', 'Play'); document.body.append(b);
+    const tick = (now) => {
+      const t = silent ? (now - start) / 1000 : audio.currentTime;
+      seek(Math.min(t, BEATS.duration - 1 / 60));
+      if (t >= BEATS.duration - .02 || (!silent && audio.paused)) b.hidden = false; else requestAnimationFrame(tick);
+    };
+    const toggle = async () => {
+      if (!silent && !audio.paused) return audio.pause();
+      if (audio.ended) audio.currentTime = 0;
+      if (!silent) await audio.play().catch(() => { silent = true });
+      b.hidden = true; requestAnimationFrame((now) => { start = now; tick(now) });
+    };
+    b.onclick = toggle; addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); toggle() } });
+    ready.then(() => seek(21));
+  }
+</script>
+</html>

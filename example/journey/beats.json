@@ -1,0 +1,21 @@
+{
+  "title": "How one character became a 24-second film",
+  "bpm": 128,
+  "fps": 60,
+  "duration": 67.96875,
+  "size": [1920, 1080],
+  "scenes": [
+    { "id": "open", "from": 0, "to": 8, "cause": "the thirty-two seals of the film, slowed down: all of it is code" },
+    { "id": "build", "from": 8, "to": 24, "cause": "one circle, and the seal is put together piece by piece on the beat" },
+    { "id": "values", "from": 24, "to": 44, "cause": "each changed value in the call gives a new face" },
+    { "id": "kick", "from": 44, "to": 52, "cause": "the beat map rolls under the ball; the drums come in" },
+    { "id": "bass", "from": 52, "to": 60, "cause": "the bass joins" },
+    { "id": "tune", "from": 60, "to": 68, "cause": "the melody joins" },
+    { "id": "full", "from": 68, "to": 76, "cause": "everything plays" },
+    { "id": "layers", "from": 76, "to": 96, "cause": "one scene as lines, then colour, then motion" },
+    { "id": "fix", "from": 96, "to": 120, "cause": "a real mistake and its fix, then a check that fails on purpose" },
+    { "id": "render", "from": 120, "to": 128, "cause": "one command draws all 1440 frames" },
+    { "id": "finale", "from": 128, "to": 137, "cause": "the last seconds of the film it made" },
+    { "id": "end", "from": 137, "to": 145, "cause": "where to find it" }
+  ]
+}

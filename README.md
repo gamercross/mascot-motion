@@ -6,6 +6,8 @@
 
 An agent skill and a tiny renderer. You bring a character (or let the agent draw one in code); the skill walks through seven steps from reading a reference to an upload folder. Needs Node 22+, Chrome and ffmpeg. No packages to install.
 
+Made with reference to a video by the designer DeokDi (디자이너 덕디): [캐릭터 이미지 하나로 시작하는 버추얼 모션그래픽](https://youtu.be/GITArBzlmGY). Details are in [Reference and credit](#reference-and-credit).
+
 [한국어 설명은 아래에 있어요.](#한국어)
 
 ## Install the skill
@@ -59,9 +61,9 @@ The same commands work for `example/mulgae-shorts` (the upright cut, 1080 x 1920
 - Long films. It is built for 10 to 30 seconds; the making-of film at 68 seconds is about the limit.
 - Listen. The music is measured (loudness, peaks), not heard; a person has to listen before publishing.
 
-## Inspired by
+## Reference and credit
 
-The rhythm and economy of a short character motion piece by the designer Deokdi on YouTube ([link](https://youtu.be/GITArBzlmGY)). Only the principles were studied: one motif everywhere, one character reused in many crops, cuts on the beat, a small palette, a quiet ending. No characters, marks, colours or scenes were taken, and none are in this repository.
+This project was made with reference to 「[캐릭터 이미지 하나로 시작하는 버추얼 모션그래픽](https://youtu.be/GITArBzlmGY)」 by the designer DeokDi ([디자이너 덕디 on YouTube](https://www.youtube.com/@DeokDi)). Only the principles were studied: one motif everywhere, one character reused in many crops, cuts on the beat, a small palette, a quiet ending. No characters, marks, colours or scenes were taken, and none are in this repository.
 
 ## Made with AI
 
@@ -81,6 +83,6 @@ Code, the seal and the starter character: MIT, see `LICENSE`. The Jua typeface: 
 - 명령 셋: 위의 `render` · `check` · `sheet`. 저장소 폴더에서 돌려요.
 - 일곱 걸음: 본보기 읽기 → 주인공 정하기 → 느낌 먼저 보이기 → 박자와 이야기 → 움직이기 → 보고 고치기 → 내보내기.
 - 못 하는 것: 말과 입 모양, 실사, 긴 영상. 소리는 크기만 재고 귀로 듣지는 못해요.
-- 영감을 받은 곳: 디자이너 덕디의 짧은 캐릭터 모션 영상([링크](https://youtu.be/GITArBzlmGY)). 원리만 배웠고 캐릭터 · 표시 · 색 · 장면은 가져오지 않았어요.
+- 출처: [디자이너 덕디](https://www.youtube.com/@DeokDi) 님의 영상 「[캐릭터 이미지 하나로 시작하는 버추얼 모션그래픽](https://youtu.be/GITArBzlmGY)」을 참고해서 만들었어요. 원리만 배웠고 캐릭터 · 표시 · 색 · 장면은 가져오지 않았어요.
 - AI와 함께 만들었어요. 코드 · 영상 · 글을 AI 코딩 에이전트와 함께 만들고 사람이 확인했어요.
 - 라이선스: 코드와 물개, 시작 꾸러미 캐릭터는 MIT. Jua 글꼴은 SIL OFL 1.1.

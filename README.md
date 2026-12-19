@@ -13,8 +13,10 @@ Made with reference to a video by the designer DeokDi (디자이너 덕디): [�
 ## Install the skill
 
 ```sh
-git clone https://github.com/gamercross/mascot-motion && cp -r mascot-motion/skills/mascot-motion ~/.claude/skills/
+git clone https://github.com/gamercross/mascot-motion && mkdir -p ~/.claude/skills && cp -r mascot-motion/skills/mascot-motion ~/.claude/skills/
 ```
+
+Keep the cloned `mascot-motion` folder and open your agent inside it: the skill runs the tools in its `engine/`.
 
 Then ask your agent for a motion graphic of your character. The skill text is `skills/mascot-motion/SKILL.md`.
 
@@ -51,7 +53,7 @@ The same commands work for `example/mulgae-shorts` (the upright cut, 1080 x 1920
 | `engine/compare.mjs` | Tells whether two renders are the same film |
 | `example/mulgae/` | The seal film: a seal loses its ball, follows it to the bottom of the sea and brings it home |
 | `example/mulgae-shorts/` | The same film laid out again for phones |
-| `example/journey/` | How the seal became the film, drawn with the same engine |
+| `example/journey/` | How the seal became the film, drawn with the same engine. The two pictures in `assets/` are frames of the seal film before and after a fix; the numbers on screen are commits of the private working repository |
 | `skills/mascot-motion/` | The skill: `SKILL.md`, Korean notes, references and the starter template |
 
 ## What it cannot do
@@ -79,7 +81,7 @@ Code, the seal and the starter character: MIT, see `LICENSE`. The Jua typeface: 
 
 캐릭터 하나를 코드로 그린 짧은 모션그래픽으로 만드는 에이전트 스킬과 작은 렌더러예요. 박자 위에 컷을 놓고, 내보내기 전에 검사 다섯 가지로 확인해요. Node 22 이상, 크롬, ffmpeg만 있으면 되고 따로 깔 패키지는 없어요.
 
-- 스킬 설치: 위의 한 줄을 그대로 쓰면 돼요. 한국어 설명은 `skills/mascot-motion/SKILL.ko.md`에 있어요.
+- 스킬 설치: 위의 한 줄을 그대로 쓰면 돼요. 받은 `mascot-motion` 폴더는 지우지 말고 그 안에서 에이전트를 여세요. 스킬이 그 안의 `engine/`을 써요. 한국어 설명은 `skills/mascot-motion/SKILL.ko.md`에 있어요.
 - 명령 셋: 위의 `render` · `check` · `sheet`. 저장소 폴더에서 돌려요.
 - 일곱 걸음: 본보기 읽기 → 주인공 정하기 → 느낌 먼저 보이기 → 박자와 이야기 → 움직이기 → 보고 고치기 → 내보내기.
 - 못 하는 것: 말과 입 모양, 실사, 긴 영상. 소리는 크기만 재고 귀로 듣지는 못해요.
